@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://cq0ra5x6iieyf"]
+
+[ext_resource type="PackedScene" uid="uid://ihxdot7u6fpx" path="res://Scenes/Objects/background.tscn" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://bb4v3wrj14nt2" path="res://Assets/DoodleHead.png" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://dtyhhifaeeqj3" path="res://Scripts/camera_2d.gd" id="2_21xkr"]
+[ext_resource type="Script" uid="uid://cjhnckvm3tyc0" path="res://Scripts/player.gd" id="2_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://d03c8vdmpwcuj" path="res://Assets/Platform.png" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://bdtpnhevynuyy" path="res://Scripts/platform_spawner.gd" id="6_6bp64"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjvhh"]
+radius = 54.0
+height = 108.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kry3j"]
+size = Vector2(219, 85)
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_bo1nx")]
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_21xkr")
+player = NodePath("../Player")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+z_index = 1
+script = ExtResource("2_jjvhh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_8gbba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-7, 1)
+shape = SubResource("CapsuleShape2D_jjvhh")
+one_way_collision = true
+
+[node name="Platform" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform"]
+position = Vector2(1, 230)
+texture = ExtResource("4_jjvhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+position = Vector2(0.5, 228.5)
+shape = SubResource("RectangleShape2D_kry3j")
+one_way_collision = true
+
+[node name="PlatformSpawner" type="Node2D" parent="." node_paths=PackedStringArray("platform", "camera", "player")]
+script = ExtResource("6_6bp64")
+platform = NodePath("../Platform")
+camera = NodePath("../Camera2D")
+player = NodePath("../Player")
